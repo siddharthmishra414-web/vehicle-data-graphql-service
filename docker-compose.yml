@@ -1,0 +1,19 @@
+services:
+  vehicle-api:
+    build: .
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 4000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_PATH: /app/data/vehicles.sqlite
+      VPIC_ALL_MAKES_URL: ${VPIC_ALL_MAKES_URL:-https://vpic.nhtsa.dot.gov/api/vehicles/getallmakes?format=XML}
+      VPIC_VEHICLE_TYPES_URL: ${VPIC_VEHICLE_TYPES_URL:-https://vpic.nhtsa.dot.gov/api/vehicles/GetVehicleTypesForMakeId/{makeId}?format=xml}
+      INGEST_CONCURRENCY: ${INGEST_CONCURRENCY:-8}
+      HTTP_TIMEOUT_MS: ${HTTP_TIMEOUT_MS:-15000}
+      HTTP_RETRIES: ${HTTP_RETRIES:-2}
+    volumes:
+      - vehicle-data:/app/data
+volumes:
+  vehicle-data:
